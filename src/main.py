@@ -93,7 +93,7 @@ def regenerate_maze(live: Live, theme: Theme) -> None:
 
 
 @dp.on('n', help="Next theme")
-def swap_colors(live: Live, maze: Maze, theme_gen: ThemeGenerator) -> None:
+def next_theme(live: Live, maze: Maze, theme_gen: ThemeGenerator) -> None:
     """Switch to the next colour theme."""
     theme = next(theme_gen)
     dp.data['theme'] = theme

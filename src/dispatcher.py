@@ -19,6 +19,7 @@ class Dispatcher:
         self._startup: Callable[[Live], None] | None = None
         self._shutdown: Callable[[], None] | None = None
         self._running = True
+        self.last_error: str | None = None
 
     def get_help(self) -> str:
         """Return a formatted help string listing all registered keybindings.""" # noqa
@@ -101,9 +102,18 @@ class Dispatcher:
             self.data['live'] = live
 
             if self._startup:
-                self._startup(live)
+                try:
+                    self._startup(live)
+                except Exception as e:
+                    self.last_error = str(e.__class__.__name__) + ": " + str(e)
 
             while self._running:
+                if self.last_error:
+                    live.update(
+                        f"[bold red]{self.last_error.split(':')[0]}"
+                        f"[/bold red]: {self.last_error.split(':')[1]}"
+                    )
+
                 try:
                     key = key_queue.get(timeout=0.1)
                 except queue.Empty:
@@ -112,11 +122,16 @@ class Dispatcher:
                 _busy = True
                 try:
                     self.dispatch(key)
+                except Exception as e:
+                    self.last_error = str(e.__class__.__name__) + ": " + str(e)
                 finally:
                     _busy = False
 
         if self._shutdown:
-            self._shutdown()
+            try:
+                self._shutdown()
+            except Exception as e:
+                self.last_error = str(e.__class__.__name__) + ": " + str(e)
 
     def stop(self) -> None:
         """Signal the main loop to stop."""
