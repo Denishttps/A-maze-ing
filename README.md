@@ -480,3 +480,4 @@ Originally only DFS was planned. The hook system was added mid-project when the 
 - [uv Documentation](https://docs.astral.sh/uv/)
 
 ### AI usage
+AI tools (Gemini) were used for assistance in understanding concept, debugging, and improving code clarity. All implementation and final decisions were done by the authors
