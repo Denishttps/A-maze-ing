@@ -5,10 +5,10 @@ from ..exceptions import MazeWallError
 class Cell:
     """Single cell in the maze grid with wall and state tracking."""
 
-    NORTH: ClassVar[int] = 0b0001
-    EAST:  ClassVar[int] = 0b0010
-    SOUTH: ClassVar[int] = 0b0100
-    WEST:  ClassVar[int] = 0b1000
+    NORTH: ClassVar[int] = 0b1000
+    EAST:  ClassVar[int] = 0b0100
+    SOUTH: ClassVar[int] = 0b0010
+    WEST:  ClassVar[int] = 0b0001
 
     def __init__(
         self,
