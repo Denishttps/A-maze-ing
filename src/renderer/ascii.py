@@ -66,18 +66,6 @@ class AsciiMazeRenderer(MazeRenderer[str]):
         self.renderer[en_y][en_x] = 4
         self.renderer[ex_y][ex_x] = 5
 
-    def _get_exit_wall(self, cell: Cell) -> int:
-        """Return the wall direction that faces outward for a border cell."""
-        if cell.y == 0:
-            return Cell.WEST
-        elif cell.y == self.maze.height - 1:
-            return Cell.EAST
-        elif cell.x == 0:
-            return Cell.NORTH
-        elif cell.x == self.maze.width - 1:
-            return Cell.SOUTH
-        raise ValueError(f"Cell ({cell.x}, {cell.y}) is not on the border.")
-
     def _get_wall_coords(self, cell: Cell, wall: int) -> tuple[int, int]:
         """Return renderer grid (col, row) for the wall segment of a cell."""
         x, y = cell.x * 2 + 1, cell.y * 2 + 1
